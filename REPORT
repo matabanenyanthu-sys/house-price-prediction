@@ -1,0 +1,311 @@
+# HOUSE PRICE PREDICTION
+## End-to-End Supervised Machine Learning Project
+
+**Student:** Nyanthu Alicia Matabane  
+**Programme:** Machine Learning Bootcamp  
+**Project:** House Price Prediction  
+**Date:** 20 December 2026
+
+---
+
+## 1. Introduction
+
+This project applies supervised machine learning to predict residential house prices using property characteristics. The project follows an end-to-end machine learning workflow, including problem definition, data exploration, preprocessing, model training, prediction, evaluation and interpretation.
+
+The main objective is to develop a regression model that estimates the selling price of a house based on selected property features.
+
+## 2. Problem Definition
+
+The project addresses the problem of estimating residential property prices.
+
+The task is a **regression problem** because the target variable, SalePrice, represents a continuous numerical value.
+
+The model uses property characteristics to predict the expected selling price. Such predictions can provide an initial reference for buyers, sellers and property professionals.
+
+## 3. Dataset Description
+
+The project uses the Ames Housing dataset, which contains information about residential properties in Ames, Iowa.
+
+The dataset contains:
+- 1,460 observations (houses).
+- 81 columns.
+- Numerical and categorical variables.
+- SalePrice as the target variable.
+
+Each row represents one residential property.
+
+The target variable is SalePrice, measured in US dollars.
+
+### 3.1 Descriptive Statistics
+
+The SalePrice variable had the following descriptive statistics:
+
+| Statistic | Value |
+|---|---:|
+| Count | 1,460 |
+| Mean | $180,921.20 |
+| Standard deviation | $79,442.50 |
+| Minimum | $34,900 |
+| Median | $163,000 |
+| Maximum | $755,000 |
+
+The distribution showed that most properties were concentrated in the lower-to-middle price ranges, with fewer properties selling at substantially higher prices.
+
+## 4. Exploratory Data Analysis
+
+The dataset was examined using Pandas, Matplotlib and Seaborn.
+
+The following methods were used:
+- `head()` to inspect the first observations.
+- `info()` to examine column types and non-null values.
+- `describe()` to summarise numerical variables.
+- `isnull().sum()` to identify missing values.
+- `value_counts()` to examine categorical variables.
+
+### 4.1 Missing Values
+
+Several columns contained missing values. For example:
+- PoolQC: 1,453 missing values.
+- MiscFeature: 1,406 missing values.
+- Alley: 1,369 missing values.
+- Fence: 1,179 missing values.
+- LotFrontage: 259 missing values.
+
+Some missing values represented the absence of a property feature. For example, a missing PoolQC value could indicate that a property did not have a swimming pool.
+
+### 4.2 Visualisation
+
+A histogram was used to examine the distribution of SalePrice. It showed a positively skewed distribution, meaning that most houses had lower prices while a smaller number had considerably higher prices.
+
+A boxplot was also used to compare SalePrice across neighbourhoods. The visualisation showed differences in property prices between neighbourhoods.
+
+## 5. Data Preprocessing and Feature Selection
+
+Seven features were selected for the initial model:
+
+1. OverallQual
+2. GrLivArea
+3. GarageCars
+4. TotalBsmtSF
+5. FullBath
+6. YearBuilt
+7. Neighborhood
+
+These features were selected because they describe property quality, living space, garage capacity, basement size, bathrooms, construction year and location.
+
+The numerical features were:
+- OverallQual
+- GrLivArea
+- GarageCars
+- TotalBsmtSF
+- FullBath
+- YearBuilt
+
+The categorical feature was Neighborhood.
+
+### 5.1 Handling Missing Values and Categorical Data
+
+A preprocessing pipeline was created using Scikit-learn.
+
+- SimpleImputer with the median strategy was used for numerical features.
+- OneHotEncoder was used to convert the categorical Neighborhood feature into numerical representations.
+- `handle_unknown="ignore"` was used to handle previously unseen neighbourhood categories.
+
+The preprocessing operations were included in a Pipeline to ensure consistent processing during training and prediction.
+
+### 5.2 Train-Test Split
+
+The dataset was divided into training and testing sets using an 80:20 split.
+
+The random state was set to 42 to make the split reproducible.
+
+| Dataset | Observations |
+|---|---:|
+| Training set | 1,168 |
+| Testing set | 292 |
+
+The training set was used to fit the model, while the testing set was reserved for evaluating its performance.
+
+## 6. Model Selection and Training
+
+Linear Regression was selected as the initial supervised learning algorithm.
+
+The algorithm was appropriate because the project involved predicting a continuous numerical target.
+
+Linear Regression was also selected because it provides a relatively simple and interpretable starting point for a regression task.
+
+The model was implemented using Scikit-learn and combined with the preprocessing pipeline.
+
+The model was fitted using the training data.
+
+## 7. Predictions
+
+After training, the model generated predictions for the testing dataset.
+
+The first ten predictions were compared with their actual SalePrice values.
+
+| Actual Price ($) | Predicted Price ($) |
+|---:|---:|
+| 154,500 | 142,035.96 |
+| 325,000 | 325,635.73 |
+| 115,000 | 113,351.71 |
+| 159,000 | 179,807.27 |
+| 315,500 | 281,958.11 |
+| 75,500 | 56,293.93 |
+| 311,500 | 229,139.30 |
+| 146,000 | 153,922.59 |
+| 84,500 | 55,735.76 |
+| 135,500 | 125,012.17 |
+
+The predictions showed that the model could estimate house prices, although some predictions differed considerably from the actual prices.
+
+## 8. Model Evaluation
+
+The initial model was evaluated using three regression metrics: Mean Absolute Error (MAE), Root Mean Squared Error (RMSE) and R-squared (R²).
+
+### 8.1 Initial Model Results
+
+| Metric | Result |
+|---|---:|
+| MAE | $22,328.59 |
+| RMSE | $36,467.81 |
+| R² | 0.8266 |
+
+**Mean Absolute Error (MAE):** The model's predictions differed from actual house prices by approximately $22,328.59 on average.
+
+**Root Mean Squared Error (RMSE):** The RMSE was approximately $36,467.81. This metric gives greater weight to larger prediction errors.
+
+**R-squared (R²):** The model achieved an R² of 0.8266, indicating that approximately 82.66% of the variation in the testing house prices was explained by the model.
+
+### 8.2 Baseline Comparison
+
+A baseline model was created by predicting the average house price from the training dataset for every observation in the testing dataset.
+
+| Metric | Baseline | Linear Regression |
+|---|---:|---:|
+| MAE | $62,575.93 | $22,328.59 |
+| RMSE | $87,619.03 | $36,467.81 |
+| R² | -0.0009 | 0.8266 |
+
+The Linear Regression model performed substantially better than the baseline. It achieved lower prediction errors and a much higher R² score.
+
+### 8.3 Training and Testing Comparison
+
+The training and testing performance were compared to assess how well the model generalised to unseen data.
+
+| Metric | Training | Testing |
+|---|---:|---:|
+| MAE | $21,513.28 | $22,328.59 |
+| RMSE | $34,342.37 | $36,467.81 |
+| R² | 0.8023 | 0.8266 |
+
+The training and testing errors were relatively close. The testing errors were slightly higher, while the testing R² was slightly higher than the training R².
+
+These results do not show a substantial difference between training and testing performance.
+
+## 9. Model Improvement Experiments
+
+Two improvement experiments were conducted to investigate whether the initial model's performance could be improved.
+
+### 9.1 Experiment 1: Adding More Features
+
+Additional property features were included:
+- 1stFlrSF
+- TotRmsAbvGrd
+- Fireplaces
+- LotArea
+- YearRemodAdd
+
+The expanded feature set was used to train another Linear Regression model.
+
+The results were:
+
+| Metric | Initial Model | Expanded Features |
+|---|---:|---:|
+| MAE | $22,328.59 | Approximately $21,730 |
+| RMSE | $36,467.81 | $36,042.63 |
+| R² | 0.8266 | 0.8306 |
+
+The expanded model showed a small improvement in RMSE and R². The MAE output should be verified from the original notebook before the final report is submitted.
+
+### 9.2 Experiment 2: Logarithmic Transformation
+
+A logarithmic transformation was applied to the target variable, SalePrice, using Scikit-learn's TransformedTargetRegressor.
+
+The transformation used `log1p` during training and `expm1` to convert predictions back to the original price scale.
+
+The results were:
+
+| Metric | Initial Model | Log-Transformed Model |
+|---|---:|---:|
+| MAE | $22,328.59 | $19,487.00 |
+| RMSE | $36,467.81 | $30,063.11 |
+| R² | 0.8266 | 0.8822 |
+
+The logarithmic transformation produced the best results among the three tested models. It reduced both MAE and RMSE and increased R² to 0.8822.
+
+This indicates that the transformation improved the model's predictive performance on the testing dataset.
+
+## 10. Interpretation of Results
+
+The results demonstrate that Linear Regression can be used to estimate residential house prices from selected property characteristics.
+
+The baseline comparison confirmed that the trained model provided substantially better predictions than simply predicting the average training price.
+
+The two improvement experiments also demonstrated that model performance can be influenced by feature selection and target transformation.
+
+The logarithmic transformation achieved the best performance, with an MAE of $19,487.00, RMSE of $30,063.11 and R² of 0.8822.
+
+The results suggest that transforming the target variable was more effective than simply adding more features in this experiment.
+
+## 11. Real-World Application, Limitations and Fairness
+
+### 11.1 Real-World Application
+
+A house-price prediction model could provide an initial estimated price to buyers, sellers and real estate professionals.
+
+It could help users compare properties and obtain a preliminary estimate before conducting a more detailed property valuation.
+
+However, the model should support decision-making rather than replace professional property valuations.
+
+### 11.2 Limitations
+
+The model has several limitations:
+
+- The dataset represents properties in Ames, Iowa, and may not generalise to other locations.
+- The selected features do not capture every factor affecting house prices.
+- Property condition, renovations, views and changes in market conditions may influence actual selling prices.
+- Some predictions may differ considerably from actual prices.
+- The model was trained on historical data and may not accurately reflect future market conditions.
+
+### 11.3 Fairness and Responsible Use
+
+House-price predictions should be used responsibly.
+
+Differences between neighbourhoods and property characteristics may influence predictions. Historical data may also reflect existing inequalities in property markets.
+
+Predictions should therefore not be treated as unquestionable or used as the only basis for important financial decisions.
+
+Human judgement and professional assessment remain important.
+
+## 12. Conclusion
+
+This project successfully demonstrated an end-to-end supervised machine learning workflow for predicting residential house prices.
+
+The work included data exploration, preprocessing, feature selection, train-test splitting, model training, prediction and evaluation.
+
+The initial Linear Regression model achieved an R² of 0.8266. The baseline comparison demonstrated that it performed considerably better than predicting the average training price.
+
+Two improvement experiments were conducted. Adding more features produced a small improvement, while applying a logarithmic transformation to SalePrice produced the strongest results, achieving an R² of 0.8822.
+
+The project provided practical experience in applying supervised machine learning techniques and evaluating regression models.
+
+Further work should include examining model coefficients, investigating individual prediction errors and testing additional improvements.
+
+## 13. Project Repository
+
+The project notebook is available on GitHub:
+
+https://github.com/matabanenyanthu-sys/house-price-prediction
+
+The repository contains the Jupyter notebook documenting the machine learning workflow and model experiments.
